@@ -419,7 +419,7 @@ export function HeroSection() {
               <button
                 type="submit"
                 aria-label="Cari destinasi"
-                className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-orange-500 text-white shadow-lg shadow-orange-950/20 transition-[transform,background-color] duration-150 hover:bg-orange-400 active:scale-[0.97]"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary text-white shadow-lg shadow-primary-950/20 transition-[transform,background-color] duration-150 hover:bg-primary-500 active:scale-[0.97]"
               >
                 <Search className="h-4 w-4" />
               </button>

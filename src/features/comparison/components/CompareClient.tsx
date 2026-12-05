@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import * as React from 'react';
 import { useEffect, useMemo, useState } from 'react';
@@ -429,8 +429,8 @@ export default function CompareClient({ availableDestinations }: CompareClientPr
                 </div>
               </div>
 
-              <div className="rounded-lg border border-sky-100 bg-white p-6 shadow-sm self-start">
-                <p className="text-xs font-black uppercase tracking-[0.18em] text-sky-400">Cocok untuk</p>
+              <div className="rounded-lg border border-tertiary-100 bg-white p-6 shadow-sm self-start">
+                <p className="text-xs font-black uppercase tracking-[0.18em] text-tertiary-700">Cocok untuk</p>
                 <div className="mt-4 space-y-4">
                   {[compareData.destination1, compareData.destination2].map((dest, idx) => (
                     <div key={dest.id}>

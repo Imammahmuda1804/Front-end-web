@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useAuthStore, writeAuthCookie } from '@/features/auth';
 import { getImageUrl } from '@/lib/utils';
-import { Compass, GitCompareArrows, LogOut, MapPinned, Menu, Route as RouteIcon, User } from 'lucide-react';
+import { Compass, GitCompareArrows, LogOut, MapPinned, Menu, User } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -50,33 +50,33 @@ export function Navbar() {
   ];
   return (
     <nav aria-label="Navigasi Utama" className="fixed left-0 right-0 top-0 z-50 w-full px-3 pt-3">
-      <div className="container mx-auto flex h-16 items-center justify-between overflow-hidden rounded-lg border border-white/45 bg-[oklch(0.98_0.01_70/0.7)] px-4 shadow-[0_14px_40px_rgba(15,23,42,0.18)] ring-1 ring-slate-950/8 backdrop-blur-2xl supports-backdrop-filter:bg-[oklch(0.98_0.01_70/0.62)] md:px-6">
-        <div className="flex items-center gap-8 md:gap-12">
-          <Link href="/" className="group flex items-center space-x-3 rounded-lg py-1.5 pr-2 transition-colors hover:bg-white/30">
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/50 bg-white/70 shadow-sm">
-              <Image src="/images/logo-icon.png" alt="RanahInsight Logo" width={32} height={32} className="object-contain drop-shadow-sm" />
-            </span>
-            <span className="text-lg font-extrabold tracking-tight text-slate-950 drop-shadow-sm sm:text-xl">RANAHINSIGHT</span>
-          </Link>
-          <div className="hidden items-center gap-1 md:flex">
-            {navLinks.map((link) => {
-              const Icon = link.icon;
-              const active = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
-              return (
+      <div className="container relative mx-auto flex h-16 items-center justify-between overflow-hidden rounded-2xl border border-white/45 bg-white/45 px-4 shadow-[0_14px_40px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,0.65)] ring-1 ring-slate-950/6 backdrop-blur-2xl backdrop-saturate-150 supports-backdrop-filter:bg-white/35 md:px-6">
+        <Link href="/" className="group flex items-center space-x-3 rounded-lg py-1.5 pr-2 transition-colors hover:bg-white/30">
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/55 bg-white/60 shadow-sm backdrop-blur-md">
+            <Image src="/images/logo-icon.png" alt="RanahInsight Logo" width={32} height={32} className="object-contain drop-shadow-sm" />
+          </span>
+          <span className="text-lg font-extrabold tracking-tight text-slate-950 drop-shadow-sm sm:text-xl">RANAHINSIGHT</span>
+        </Link>
+
+        <div className="hidden items-center gap-1 md:absolute md:left-1/2 md:flex md:-translate-x-1/2">
+          {navLinks.map((link) => {
+            const Icon = link.icon;
+            const active = link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
+            return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative inline-flex min-h-10 items-center gap-2 rounded-md px-3 text-sm font-extrabold transition-[background-color,color,box-shadow] duration-150 hover:bg-white/75 hover:text-primary ${
-                  active ? 'bg-slate-950 text-white shadow-[0_8px_22px_rgba(15,23,42,0.18)]' : 'text-slate-950'
+                className={`relative inline-flex min-h-9 items-center gap-2 rounded-full px-4 text-sm font-bold transition-[background-color,color,box-shadow] duration-150 ${
+                  active
+                    ? 'bg-neutral text-white shadow-sm'
+                    : 'text-neutral hover:bg-white/45 hover:text-primary-700'
                 }`}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className={`h-4 w-4 ${active ? 'text-primary-400' : ''}`} />
                 {link.label}
-                {active && <span className="absolute bottom-1 left-1/2 h-0.5 w-5 -translate-x-1/2 bg-primary" />}
               </Link>
-              );
-            })}
-          </div>
+            );
+          })}
         </div>
 
         <div className="flex items-center gap-4">

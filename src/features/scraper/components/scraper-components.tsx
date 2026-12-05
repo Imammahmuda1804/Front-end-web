@@ -433,12 +433,12 @@ function DetailRow({ label, value }: { label: string; value: string }) {
 
 export function getToneClass(tone: Tone) {
   return {
-    orange: "border-orange-100 bg-orange-50 text-primary",
-    blue: "border-sky-100 bg-sky-50 text-blue-400",
-    emerald: "border-emerald-100 bg-emerald-50 text-emerald-700",
-    amber: "border-amber-100 bg-amber-50 text-amber-700",
+    orange: "border-primary-100 bg-primary-50 text-primary-700",
+    blue: "border-tertiary-100 bg-tertiary-50 text-tertiary-700",
+    emerald: "border-secondary-100 bg-secondary-50 text-secondary-700",
+    amber: "border-amber-100 bg-amber-50 text-amber-800",
     rose: "border-rose-100 bg-rose-50 text-rose-700",
-    slate: "border-slate-200 bg-white text-slate-700",
+    slate: "border-slate-200 bg-white text-neutral",
   }[tone];
 }
 

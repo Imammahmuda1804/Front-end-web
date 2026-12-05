@@ -166,17 +166,17 @@ export function DestinationsDataTable({
                   </TableCell>
                   <TableCell>
                     <div className="flex justify-end gap-1">
-                      <Button variant="ghost" size="icon" aria-label={`Lihat preview ${destination.name}`} onClick={() => onPreview(destination)}>
+                      <Button variant="ghost" size="icon" className="text-tertiary-700 hover:bg-tertiary-50 hover:text-tertiary-800" aria-label={`Lihat preview ${destination.name}`} onClick={() => onPreview(destination)}>
                         <Eye className="h-4 w-4" />
                       </Button>
                       <Button variant="ghost" size="icon" aria-label="Analitik belum tersedia" disabled>
                         <BarChart2 className="h-4 w-4" />
                       </Button>
-                      <Button variant="ghost" size="icon" aria-label={`Edit ${destination.name}`} onClick={() => onEdit(destination)}>
-                        <Edit className="h-4 w-4 text-orange-600" />
+                      <Button variant="ghost" size="icon" className="text-primary-700 hover:bg-primary-50 hover:text-primary-800" aria-label={`Edit ${destination.name}`} onClick={() => onEdit(destination)}>
+                        <Edit className="h-4 w-4" />
                       </Button>
-                      <Button variant="ghost" size="icon" aria-label={`Hapus ${destination.name}`} onClick={() => onDelete(destination)}>
-                        <Trash2 className="h-4 w-4 text-red-600" />
+                      <Button variant="ghost" size="icon" className="text-red-700 hover:bg-red-50 hover:text-red-800" aria-label={`Hapus ${destination.name}`} onClick={() => onDelete(destination)}>
+                        <Trash2 className="h-4 w-4" />
                       </Button>
                     </div>
                   </TableCell>

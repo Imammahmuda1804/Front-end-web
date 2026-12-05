@@ -67,10 +67,10 @@ export default function SummaryCards({
       {cards.map((card) => {
         const Icon = card.icon;
         const toneClass = {
-          orange: 'text-orange-500',
-          blue: 'text-amber-500',
-          emerald: 'text-emerald-700',
-          slate: 'text-slate-700',
+          orange: 'text-primary',
+          blue: 'text-tertiary',
+          emerald: 'text-secondary-700',
+          slate: 'text-neutral',
         }[card.tone];
         const metric = values[card.key];
 
@@ -82,7 +82,7 @@ export default function SummaryCards({
               </div>
               <Link
                 href={card.href}
-                className="inline-flex min-h-9 items-center gap-1 rounded-md border border-slate-200 px-3 text-xs font-bold text-slate-600 transition-colors hover:border-primary hover:text-primary focus:outline-none focus:ring-4 focus:ring-primary/15"
+                className="inline-flex min-h-9 items-center gap-1 rounded-md border border-slate-300 bg-white px-3 text-xs font-bold text-neutral transition-colors hover:border-neutral hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-neutral/15"
               >
                 Detail
                 <ArrowRight className="h-3.5 w-3.5" />

@@ -19,10 +19,10 @@ export function SectionHeader({ eyebrow, title, description }: { eyebrow: string
 
 export function MetricCard({ label, value, suffix, tone }: { label: string; value: string; suffix?: string; tone: 'orange' | 'blue' | 'emerald' | 'amber' }) {
   const toneClass = {
-    orange: 'border-orange-200 bg-white text-primary',
-    blue: 'border-sky-200 bg-white text-ai',
-    emerald: 'border-emerald-200 bg-white text-emerald-600',
-    amber: 'border-amber-200 bg-white text-amber-600',
+    orange: 'border-primary-200 bg-white text-primary',
+    blue: 'border-tertiary-200 bg-white text-tertiary-700',
+    emerald: 'border-secondary-200 bg-white text-secondary-700',
+    amber: 'border-amber-200 bg-white text-amber-700',
   }[tone];
 
   return (
@@ -82,9 +82,9 @@ export function InsightPill({
   tone: 'emerald' | 'blue' | 'amber';
 }) {
   const toneClass = {
-    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-100',
-    blue: 'bg-sky-50 text-black border-sky-100',
-    amber: 'bg-amber-50 text-amber-700 border-amber-100',
+    emerald: 'bg-secondary-50 text-secondary-800 border-secondary-100',
+    blue: 'bg-tertiary-50 text-tertiary-800 border-tertiary-100',
+    amber: 'bg-amber-50 text-amber-800 border-amber-100',
   }[tone];
 
   return (

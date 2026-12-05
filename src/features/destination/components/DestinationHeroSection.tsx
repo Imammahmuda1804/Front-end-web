@@ -1,4 +1,4 @@
-﻿import Image from 'next/image';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { AlertTriangle, MapPin, Navigation, PlayCircle, Sparkles } from 'lucide-react';
 import type { ComponentProps } from 'react';
@@ -65,8 +65,8 @@ export function DestinationHeroSection({
               <h1 id="destination-title" className="text-4xl font-black leading-[0.98] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
                 {destination.name}
               </h1>
-              <p className="mt-4 flex items-center gap-2 text-base font-bold text-white sm:text-lg">
-                <MapPin className="h-5 w-5 text-amber-500" />
+              <p className="mt-4 flex items-center gap-2 text-base font-bold text-neutral-700 sm:text-lg">
+                <MapPin className="h-5 w-5 text-primary" />
                 {destination.city}, {destination.province}
               </p>
             </div>
@@ -77,7 +77,7 @@ export function DestinationHeroSection({
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
-            <MetricCard label="Skor AI" value={aiScore !== null ? String(aiScore) : 'N/A'} tone="amber" suffix={aiScore !== null ? '/100' : undefined} />
+            <MetricCard label="Skor AI" value={aiScore !== null ? String(aiScore) : 'N/A'} tone="orange" suffix={aiScore !== null ? '/100' : undefined} />
             <MetricCard label="Sentimen positif" value={positivePercentage} tone="emerald" />
             <MetricCard label="Rating Google" value={ratingText(googleRating)} tone="amber" suffix="/5" />
           </div>
@@ -88,7 +88,7 @@ export function DestinationHeroSection({
                 href={destination.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-white shadow-md shadow-orange-200 transition-[background-color,transform] duration-150 hover:bg-primary/90 active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-primary/20"
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-neutral px-6 py-3 text-sm font-bold text-neutral-foreground shadow-md shadow-slate-900/15 transition-[background-color,transform] duration-150 hover:bg-neutral-800 active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-neutral/20"
               >
                 <Navigation className="h-4 w-4" />
                 Buka Google Maps
@@ -102,9 +102,9 @@ export function DestinationHeroSection({
             {destination.youtubeUrl && (
               <a
                 href="#trailer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-sky-200 bg-white px-6 py-3 text-sm font-bold text-red-500 shadow-sm transition-[border-color,background-color,transform] duration-150 hover:border-ai active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-sky-100"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-neutral shadow-sm transition-[border-color,background-color,transform] duration-150 hover:border-neutral hover:bg-slate-50 active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-slate-200"
               >
-                <PlayCircle className="h-4 w-4" />
+                <PlayCircle className="h-4 w-4 text-primary" />
                 Lihat Trailer
               </a>
             )}

@@ -53,7 +53,7 @@ export function SearchCommandSurface({
       />
       <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl">
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-explore">Pusat pencarian</p>
+          <p className="text-xs font-black uppercase tracking-[0.16em] text-primary-700">Pusat pencarian</p>
           <h1 className="mt-2 max-w-3xl text-3xl font-black leading-tight tracking-tight text-slate-950 md:text-5xl">Eksplorasi Destinasi</h1>
           <p className="mt-3 max-w-2xl text-sm font-semibold leading-6 text-slate-700 md:text-base">
             Cari destinasi berdasarkan nama, kota, kategori, atau suasana perjalanan.
@@ -61,21 +61,21 @@ export function SearchCommandSurface({
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-4 text-sm font-black bg-amber-400 shadow-sm ${
+          <div className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-4 text-sm font-black shadow-sm ${
             searchMode === 'semantic'
-              ? 'border-ai/20 bg-ai-container text-ai shadow-amber-900/5'
-              : 'border-explore/20 bg-white text-explore shadow-amber-900/5'
+              ? 'border-tertiary-200 bg-tertiary-50 text-tertiary-700'
+              : 'border-primary-200 bg-white text-primary-700'
           }`}>
             <ActiveModeIcon className="h-4 w-4" />
             Mode aktif: {searchMode === 'semantic' ? 'Semantik' : 'Kata kunci'}
           </div>
-          <div className="flex rounded-lg border border-slate-200 bg-white/95 p-1 shadow-sm shadow-orange-900/5">
+          <div className="flex rounded-lg border border-slate-200 bg-white/95 p-1 shadow-sm shadow-slate-900/5">
             <button
               type="button"
               onClick={() => onModeSwitch('keyword')}
               aria-pressed={searchMode === 'keyword' ? "true" : "false"}
               className={`flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md px-4 text-sm font-black transition-colors sm:flex-none ${
-                searchMode === 'keyword' ? 'bg-explore text-white shadow-sm shadow-amber-900/15' : 'text-slate-600 hover:bg-explore-container hover:text-explore'
+                searchMode === 'keyword' ? 'bg-primary text-white shadow-sm' : 'text-slate-600 hover:bg-primary-50 hover:text-primary-700'
               }`}
             >
               <Type className="h-4 w-4" />
@@ -85,8 +85,8 @@ export function SearchCommandSurface({
               type="button"
               onClick={() => onModeSwitch('semantic')}
               aria-pressed={searchMode === 'semantic' ? "true" : "false"}
-              className={`flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md px-4 text-sm font-black  sm:flex-none ${
-                searchMode === 'semantic' ? 'bg-amber-400 text-white shadow-sm shadow-amber-900/15' : 'text-slate-600 hover:bg-amber-400 hover:text-ai'
+              className={`flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md px-4 text-sm font-black transition-colors sm:flex-none ${
+                searchMode === 'semantic' ? 'bg-tertiary text-white shadow-sm' : 'text-slate-600 hover:bg-tertiary-50 hover:text-tertiary-700'
               }`}
             >
               <Brain className="h-4 w-4" />
@@ -128,7 +128,7 @@ export function SearchCommandSurface({
             type="submit"
             disabled={isLoading || !query.trim()}
             whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-            className="flex min-h-16 items-center justify-center gap-2 rounded-lg bg-explore px-8 text-sm font-black text-white shadow-sm shadow-primary/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] motion-safe:hover:-translate-y-0.5 hover:bg-explore/90 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+            className="flex min-h-16 items-center justify-center gap-2 rounded-lg bg-neutral px-8 text-sm font-black text-neutral-foreground shadow-sm shadow-slate-900/15 transition-[color,background-color,border-color,box-shadow,transform,opacity] motion-safe:hover:-translate-y-0.5 hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
           >
             <Search className="h-4 w-4" />
             Cari destinasi
